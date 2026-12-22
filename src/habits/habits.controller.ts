@@ -1,4 +1,5 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
+import { CreateHabitDto } from './dto/create-habit.dto.js';
 import { HabitsService } from './habits.service.js';
 
 @Controller('habits')
@@ -11,10 +12,13 @@ export class HabitsController {
     }
 
     @Get(':id')
-    findOne(@Param('id', ParseIntPipe) id: unknown) {
-        console.log(typeof id);
-        const habit = this.getAllHabits().filter(habit => habit.id == id);
-        return habit;
+    findOne(@Param('id', ParseIntPipe) id: number) {
+        return this.habitsService.findOne(id);
+    }
+
+    @Post()
+    createNewHabit(@Body() createHabitDto: CreateHabitDto) {
+        return this.habitsService.create(createHabitDto);
     }
 
 }
