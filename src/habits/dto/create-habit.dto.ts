@@ -7,7 +7,7 @@ export class CreateHabitDto {
 
     @IsInt()
     @IsNotEmpty()
-    @Min(0)
+    @Min(1)
     @Max(7)
     readonly targetPerWeek: number;
 }
